@@ -18,6 +18,12 @@
 	parent_node.appendChild(s);
 })()
 </script>
+  <!-- Meta Pixel test snippet with a dummy pixel ID (0000...). Sets the _fbp cookie. Not a real Meta account. -->
+  <script>
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '000000000000000');
+  fbq('track', 'PageView');
+  </script>
 </head>
 <body>
   <h1>GPC Test Page</h1>
@@ -65,8 +71,6 @@
     document.getElementById('set-ad-cookie').addEventListener('click', function () {
       document.cookie = '_fbp=fb.1.test.0000000000; path=/; max-age=86400; SameSite=Lax';
     });
-    // Also set the advertising-style cookie on page load so site scans detect it without a click.
-    document.cookie = '_fbp=fb.1.test.0000000000; path=/; max-age=86400; SameSite=Lax';
     refresh();
   </script>
 
