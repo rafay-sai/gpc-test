@@ -65,6 +65,8 @@
     document.getElementById('set-ad-cookie').addEventListener('click', function () {
       document.cookie = '_fbp=fb.1.test.0000000000; path=/; max-age=86400; SameSite=Lax';
     });
+    // Also set the advertising-style cookie on page load so site scans detect it without a click.
+    document.cookie = '_fbp=fb.1.test.0000000000; path=/; max-age=86400; SameSite=Lax';
     refresh();
   </script>
 
