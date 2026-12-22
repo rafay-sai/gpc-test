@@ -36,6 +36,7 @@
   <p>
     <button id="set-test-cookie" type="button">Set test marketing cookie</button>
     <button id="clear-test-cookies" type="button">Clear test cookies</button>
+    <button id="set-ad-cookie" type="button">Set test advertising cookie (_fbp)</button>
   </p>
 
   <script>
@@ -59,6 +60,10 @@
     document.getElementById('clear-test-cookies').addEventListener('click', function () {
       document.cookie = 'gpc_test_marketing=; path=/; max-age=0';
       refresh();
+    });
+    // First-party test cookie named like a common advertising cookie. No external request is made.
+    document.getElementById('set-ad-cookie').addEventListener('click', function () {
+      document.cookie = '_fbp=fb.1.test.0000000000; path=/; max-age=86400; SameSite=Lax';
     });
     refresh();
   </script>
