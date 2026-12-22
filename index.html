@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPC Test Page (QA)</title>
+  <!--
+    STEP 1: Paste the Securiti "Testing Code" for this QA domain here,
+    at the very beginning of <head> (Cookie Consent > Domains > this domain > Copy Test Code).
+    If testing "Consent honoring", also paste the Autoblocking Testing Code above it.
+  -->
+</head>
+<body>
+  <h1>GPC Test Page</h1>
+  <p>This page is for testing Global Privacy Control (GPC) behavior. It is not a production site.</p>
+
+  <h2>Browser signal</h2>
+  <p>navigator.globalPrivacyControl = <strong id="gpc-raw">checking...</strong></p>
+
+  <h2>Cookie state</h2>
+  <p>Test marketing cookie present: <strong id="test-cookie">no</strong></p>
+
+  <nav>
+    <a href="/about.html">About (second page)</a>
+  </nav>
+
+  <p>
+    <button id="set-test-cookie" type="button">Set test marketing cookie</button>
+    <button id="clear-test-cookies" type="button">Clear test cookies</button>
+  </p>
+
+  <script>
+    // Shows the raw browser GPC signal, independent of the Securiti SDK.
+    (function () {
+      var raw = navigator.globalPrivacyControl;
+      document.getElementById('gpc-raw').textContent =
+        raw === true ? 'true (GPC on)' : raw === false ? 'false (GPC off)' : 'undefined';
+    })();
+
+    // Simulates a third-party marketing cookie. Map the category that this cookie
+    // belongs to in the Securiti tracker categorization for this domain.
+    function refresh() {
+      document.getElementById('test-cookie').textContent =
+        document.cookie.indexOf('gpc_test_marketing=') !== -1 ? 'yes' : 'no';
+    }
+    document.getElementById('set-test-cookie').addEventListener('click', function () {
+      document.cookie = 'gpc_test_marketing=1; path=/; max-age=86400; SameSite=Lax';
+      refresh();
+    });
+    document.getElementById('clear-test-cookies').addEventListener('click', function () {
+      document.cookie = 'gpc_test_marketing=; path=/; max-age=0';
+      refresh();
+    });
+    refresh();
+  </script>
+
+  <!--
+    STEP 2: Paste the Securiti Deployment or Testing code for the banner
+    just before </body> if the SDK is not already in <head>.
+  -->
+</body>
+</html>
