@@ -4,11 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>GPC Test Page (QA)</title>
-  <!--
-    STEP 1: Paste the Securiti "Testing Code" for this QA domain here,
-    at the very beginning of <head> (Cookie Consent > Domains > this domain > Copy Test Code).
-    If testing "Consent honoring", also paste the Autoblocking Testing Code above it.
-  -->
+  <!-- After adding this script, call setConsentBannerParams({uuid: <unique id> }) to set unique ID for a customer. -->
+  <script>
+(function () {
+	var s = document.createElement('script');
+	s.src = 'https://cdn-prod.securiti.ai/consent/cookie-consent-sdk-loader.js';
+	s.setAttribute('data-tenant-uuid', 'b1d6207a-43dd-4760-948c-c33af9448deb');
+	s.setAttribute('data-domain-uuid', '0bf76984-0fb8-4f8e-ad17-563fd1d9ad29');
+	s.setAttribute('data-backend-url', 'https://app.securiti.ai');
+	s.setAttribute('data-skip-css', 'false');
+	s.defer = true;
+	var parent_node = document.head || document.body;
+	parent_node.appendChild(s);
+})()
+</script>
 </head>
 <body>
   <h1>GPC Test Page</h1>
